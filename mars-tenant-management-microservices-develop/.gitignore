@@ -1,0 +1,16 @@
+.gradle/
+.idea/
+.settings/
+.project
+bin/
+build/
+.classpath
+lib/
+/*.stackdump
+*.csv
+.temp*
+bin
+Environments/*/manifest.yml
+Environments/*/mars-manifest.yml
+Environments/*/autoscaler-manifest.yml
+build-vars.yml

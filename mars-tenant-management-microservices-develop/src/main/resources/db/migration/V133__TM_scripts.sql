@@ -1,0 +1,1 @@
+ALTER TABLE `mars-tenant-manager`.TRANSACTIONS ADD COLUMN PROJECT_ID bigint;

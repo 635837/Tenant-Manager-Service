@@ -1,0 +1,10 @@
+INSERT INTO MICROSERVICE_ENDPOINT VALUES ('233', '/app/crm/event', 'POST', 'mars-event','Save and Update Event Record', '316022',now(),'316022',now());
+INSERT INTO MICROSERVICE_ENDPOINT VALUES ('234', '/app/crm/event/{eventId}', 'POST', 'mars-event','Search Events', '316022',now(),'316022',now());
+INSERT INTO MICROSERVICE_ENDPOINT VALUES ('235', '/app/crm/event/{eventId}/{subscriberId}', 'POST', 'mars-event','Search Events', '316022',now(),'316022',now());
+INSERT INTO MICROSERVICE_ENDPOINT VALUES ('236', '/app/crm/event/consumer', 'POST', 'mars-event','Search Events by ConsumerId', '316022',now(),'316022',now());
+INSERT INTO MICROSERVICE_ENDPOINT VALUES ('237', '/app/crm/event/correlation/{correlationId}', 'GET', 'mars-event','Search Events by CorrelationId', '316022',now(),'316022',now());
+INSERT INTO MICROSERVICE_ENDPOINT VALUES ('238', '/app/crm/events', 'POST', 'mars-event','Search Events', '316022',now(),'316022',now());
+INSERT INTO MICROSERVICE_ENDPOINT VALUES ('239', '/app/crm/es/master/event', 'POST', 'mars-event','Save and Update Master Event Record', '316022',now(),'316022',now());
+INSERT INTO MICROSERVICE_ENDPOINT VALUES ('240', '/app/crm/es/master/events', 'POST', 'mars-event','Search Master Events', '316022',now(),'316022',now());
+INSERT INTO MICROSERVICE_ENDPOINT VALUES ('241', '/app/crm/es/master/events/{eventId}', 'GET', 'mars-event','Search Master Events', '316022',now(),'316022',now());
+INSERT INTO MICROSERVICE_ENDPOINT VALUES ('242', '/app/crm/es/master/events/all', 'GET', 'mars-event','Get All Master Events', '316022',now(),'316022',now());

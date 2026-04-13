@@ -1,0 +1,47 @@
+user-report:
+  project-id:
+    - 44
+    - 115
+    - 116
+    - 117
+    - 118
+    - 122
+
+env-vars:
+  aws-region: us-west-2
+  aws-secrets-auth-type: pcf-binding
+  concurrent-consumers: 1
+  maximus-mars-secret: prod/service-account/prod-access
+  maxInactiveDaysAllowed-default: 60
+  solace-listener: 5
+  s3-file-path: PRODUAT/
+  user-report-s3-path: user-report/PRODUAT/
+
+mars:
+  configured-tenants:
+    - BLCRM
+    - CoverVA
+    - DC-EB
+    - FHK
+    - IN-EB
+    - MAVR
+    - NJ-SBE
+  maxInactiveDaysAllowed:
+    BLCRM: 60
+    NJ-SBE: 90
+  multitenant:
+    tenants:
+      -
+        key: BLCRM
+        datasource:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          initialSize: 1
+          location: /db/migration
+          maxActive: 100
+          maxIdle: 10
+          minIdle: 1
+          secret: prod/MARS-UAT/ConnectionPoint/mars-baseline-ConnectionPoint-prod-uat/mars-tenant-manager
+          testOnBorrow: true
+          testWhileIdle: true
+          url: jdbc:mysql://mars-baseline-connectionpoint-prod-uat.cluster-cv1123iecdel.us-west-2.rds.amazonaws.com:3306/mars-tenant-manager?enabledTLSProtocols=TLSv1.2
+          validationQuery: SELECT 1

@@ -1,0 +1,38 @@
+user-report:
+  project-id:
+    - 722
+    - 765
+
+env-vars:
+  aws-region: us-west-2
+  aws-secrets-auth-type: pcf-binding
+  concurrent-consumers: 1
+  maximus-mars-secret: non-prod/service-account/non-prod-access
+  maxInactiveDaysAllowed-default: 180
+  s3-file-path: PERF/
+  solace-listener: 5
+  user-report-s3-path:  user-report/PERF/
+
+mars:
+  multitenant:
+    tenants:
+      -
+        key: BLCRM
+        datasource:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          initialSize: 1
+          location: /db/migration
+          maxActive: 100
+          maxIdle: 10
+          minIdle: 1
+          secret: non-prod/MARS-PERF-TEST/crm/mars-baseline-eb-perf/mars-tenant-manager
+          testOnBorrow: true
+          testWhileIdle: true
+          url: jdbc:mysql://mars-baseline-eb-perf.cluster-c5dykybuhti6.us-west-2.rds.amazonaws.com:3306/mars-tenant-manager?enabledTLSProtocols=TLSv1.2
+          validationQuery: SELECT 1
+link.service.url: https://mars-link-api-perf.cpperf-internal.non-prod.pcf-maximus.com/app/crm/link
+mars.crm.event.url: https://mars-event-api-perf.cpperf-internal.non-prod.pcf-maximus.com/app/crm/event
+taskTemplateUrl: https://mars-task-template-api-perf.cpperf-internal.non-prod.pcf-maximus.com
+
+mars.event.solace.secretName: non-prod/MARS-PERF-TEST/connectionpoint/solace/mars-tenant-management-microservices
+mars.solace.secret.client: non-prod/MARS-PERF-TEST/connectionpoint/solace/mars-tenant-management-microservices

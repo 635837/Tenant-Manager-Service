@@ -1,0 +1,113 @@
+
+mars:
+  aws-secrets-auth:
+    type: pcf-binding
+    pcf-binding-name: aws-iam-credentials
+    awsRegion: us-west-2
+  s3:
+    assumed-role: arn:aws:iam::640090792064:role/max-connectionpoint-config-drops-access-role
+    assumed-role-session-name: pcfsession
+    assumed-role-session-duration: 3600
+    region: us-west-2
+    external-id: SMGzbSZUBvrcQzZMMGCFDgUMSMMSAyExRdvrHZCW
+    bucket-name: max-connectionpoint-config-drops
+    s3-file-path: DEV/
+  solace-management-url: /SEMP/v2/config/msgVpns/
+  solace-acl-profile-name: mars-tenant-manager-acl
+  solace-client-username: marsTenantManagerAPIUser
+  config-tm:
+    solace:
+      queue:
+        name: mars-tm-config-queue
+  crm:
+    event:
+      url: https://mars-event-api-intg.protected.non-prod.pcf-maximus.com/app/crm/event
+  solace:
+    connection:
+      retries: 10
+      timeout: 10000
+    reconnect:
+      retries: -1
+      retrywait: 30000
+    ssl:
+      key:
+        store:
+          file: classpath:tenantManagerkeystore.jks
+          format: JKS
+          password: M@RSTManagerApi2019
+      private:
+        key:
+          alias: solace-tenantManager-client-cert
+          password: M@RSTManagerApi2019
+      trust:
+        store:
+          file: classpath:tenantManagertruststore.jks
+          format: JKS
+          password: M@RSTManagerApi2019
+  tm:
+    eventurl: https://mars-event-services.apps.non-prod.pcf-maximus.com/app/crm/event
+    solace:
+      np:
+        queue:
+          name: mars-tm-dev-npq
+        topic:
+          name: mars-tm-dev-topic-np
+      queue:
+        admin:
+          password: adminpassword
+          username: queueadmin
+        name: mars-tm-dev
+      topic:
+        name: mars-topic-tm
+  link:
+    type: business_unit
+  tenant:
+    link:
+      queue:
+        name: mars-link-tenant-task-template-queue
+      topic:
+        name: mars/crm/link
+maximus:
+  ad:
+    mars:
+      ldap:
+        context: com.sun.jndi.ldap.LdapCtxFactory
+      password: gbzfooW7!Ro(3p
+      provider:
+        url: ldap://UVACPMMDMC01INT.maxcorp.maximus:389
+      security:
+        authentication:
+          type: simple
+      username: scv_Maxe_Unx
+secret:
+  key: 9cZekJb1gjdGihNx
+spring:
+  application:
+    name: "mars-tenant-management-microservices"
+  jmx:
+    default-domain: test
+  sleuth:
+    trace-id128: true
+  jpa:
+    generate-ddl: false
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    properties:
+      hibernate:
+        dialect:
+          supportsSequences: false
+        format_sql: false
+        id:
+          new_generator_mappings: false
+    show-sql: false
+  thymeleaf:
+    cache: false
+user-report:
+  report-generation-date: 25
+foundation: non-prod
+vcap:
+  application:
+    organization_name: MARS-Development
+    space_name: connectionpoint-intg

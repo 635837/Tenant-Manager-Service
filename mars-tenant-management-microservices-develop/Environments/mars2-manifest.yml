@@ -1,0 +1,23 @@
+configuration:
+  environment:
+    JAVA_OPTS: >
+      -Dspring.cloud.config.enabled=true
+      -Dspring.cloud.config.label=((Environment Folder Name))
+      -Dspring.config.import=configserver:((config-server-host-name))
+      -Dspring.application.name=mars-tenant-management-microservices
+      -Dmars.aws-secrets-auth.type=aws-default
+      -Denv=((env))
+      -Dfoundation=((foundation))
+      -Dvcap.application.organization_name=((tas_org_name_mock))
+      -Dvcap.application.space_name=((tas_space_name_mock))
+      -XX:MaxMetaspaceSize=((MaxMetaspaceSize)) -Xmx((Xmx))
+  instances: ((instances))
+
+resources:
+  requests:
+    memory: "((memory))"
+  limits:
+    memory: "((memory))"
+
+apm:
+  group: "[US] ConnectionPoint-AUX-TM"

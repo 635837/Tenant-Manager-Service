@@ -1,0 +1,37 @@
+user-report:
+  project-id:
+    - 44
+    - 121
+
+env-vars:
+  aws-region: us-west-2
+  aws-secrets-auth-type: pcf-binding
+  concurrent-consumers: 1
+  maximus-mars-secret: prod/service-account/prod-access
+  maxInactiveDaysAllowed-default: 60
+  solace-listener: 5
+  s3-file-path: PRODUAT2/
+  user-report-s3-path: user-report/PRODUAT2/
+
+mars:
+  configured-tenants:
+    - BLCRM
+    - FHK
+  maxInactiveDaysAllowed:
+    BLCRM: 60
+  multitenant:
+    tenants:
+      -
+        key: BLCRM
+        datasource:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          initialSize: 1
+          location: /db/migration
+          maxActive: 100
+          maxIdle: 10
+          minIdle: 1
+          secret: ${foundation}/${vcap.application.organization_name}/${vcap.application.space_name}/rds/mars-tenant-manager/blcrm
+          testOnBorrow: true
+          testWhileIdle: true
+          url: jdbc:mysql://cp-blcrm-${env}.rds.${foundation}.pcf-maximus.com:3306/mars-tenant-manager?enabledTLSProtocols=TLSv1.2
+          validationQuery: SELECT 1

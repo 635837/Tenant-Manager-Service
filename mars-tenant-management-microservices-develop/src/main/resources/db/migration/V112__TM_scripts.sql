@@ -1,0 +1,3 @@
+INSERT INTO MICROSERVICE_ENDPOINT (`ENDPOINT`, `ENDPOINT_TYPE`, `MICROSERVICE_NAME`, `DESCRIPTION`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`)
+SELECT '/mars/crm/linkmanagement/{id}?size=value1&page=page1', 'GET', 'mars-contact-record', 'Contact Record Service lookup api', '142683', now(), '142683', now()
+WHERE NOT EXISTS(SELECT * FROM `mars-tenant-manager`.MICROSERVICE_ENDPOINT WHERE ENDPOINT = '/mars/crm/linkmanagement/{id}?size=value1&page=page1' AND ENDPOINT_TYPE = 'GET' AND MICROSERVICE_NAME = 'mars-contact-record');

@@ -1,0 +1,5 @@
+UPDATE ENUM_MICROSERVICE SET VALUE = 'mars-cti-api' WHERE VALUE = 'cti';
+UPDATE ENUM_MICROSERVICE SET VALUE = 'mars-event-api' WHERE VALUE = 'event';
+UPDATE ENUM_MICROSERVICE SET VALUE = 'mars-search-api' WHERE VALUE = 'search';
+UPDATE ENUM_MICROSERVICE SET VALUE = 'mars-lookup-api' WHERE VALUE = 'lookup';
+UPDATE ENUM_MICROSERVICE SET VALUE = 'mars-link-management-api' WHERE VALUE = 'link';

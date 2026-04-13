@@ -1,0 +1,41 @@
+---
+apiVersion: indicatorprotocol.io/v1
+kind: IndicatorDocument
+metadata:
+  labels:
+    deployment: mars-tenant-manager-ms-indicators-uat
+spec:
+  product:
+    name: MARS-Product-Org,CRM-Product-Test,mars-tenant-manager-api-uat
+    version: 0.0.1
+  indicators:
+    - name: jvm_memory_committed_bytes
+      promql: jvm_memory_committed_bytes{area="nonheap",id="Metaspace",source_id='$sourceId'}
+      documentation:
+        title: jvm_memory_committed_bytes
+      presentation:
+        units: bytes
+    - name: hikaricp_connections_min
+      promql: hikaricp_connections_min{pool="HikariPool-1",source_id='$sourceId'}
+      documentation:
+        title: hikaricp_connections_min
+      presentation:
+        units: counts
+    - name: hikaricp_connections_max
+      promql: hikaricp_connections_max{pool="HikariPool-1",source_id='$sourceId'}
+      documentation:
+        title: hikaricp_connections_max
+      presentation:
+        units: counts
+    - name: hikaricp_connections_active
+      promql: hikaricp_connections_active{pool="HikariPool-1",source_id='$sourceId'}
+      documentation:
+        title: hikaricp_connections_active
+      presentation:
+        units: counts
+    - name: hikaricp_connections_idle
+      promql: hikaricp_connections_idle{pool="HikariPool-1",source_id='$sourceId'}
+      documentation:
+        title: hikaricp_connections_idle
+      presentation:
+        units: counts

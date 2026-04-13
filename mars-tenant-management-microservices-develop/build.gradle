@@ -1,0 +1,36 @@
+plugins {
+
+	id 'com.maximus.mars.gradle'
+}
+
+repositories {
+
+	mavenLocal()
+
+	maven {
+
+		url = "${this.getProperty('artifactory.contextUrl')}/${this.getProperty('artifactory.repoKey')}"
+
+		credentials {
+
+			username = this.getProperty('artifactory.username')
+			password = this.getProperty('artifactory.password')
+		}
+	}
+}
+
+//Include any required dependencies here that are not included in mars-gradle-plugin
+dependencies {
+
+	//MARS DEPENDENCIES
+
+	//DEPENDENCIES
+	implementation 'software.amazon.awssdk:s3'
+	implementation 'org.json:json:20250517'
+	implementation 'net.sf.supercsv:super-csv:2.4.0'
+	implementation 'com.nimbusds:nimbus-jose-jwt:10.5'
+	implementation("org.springframework.security:spring-security-oauth2-client:6.5.5") {
+		exclude group: 'org.springframework', module: 'spring-core'
+	}
+
+}

@@ -1,0 +1,9 @@
+application_name: mars-tenant-manager
+memory: 3G
+route_type: protected
+timeout: 180
+config-server-host-name: http://cp-config-server
+MaxMetaspaceSize: 304M
+Xmx: 2080M
+instances: 1
+

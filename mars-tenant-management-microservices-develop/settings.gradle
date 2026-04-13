@@ -1,0 +1,22 @@
+pluginManagement {
+
+    resolutionStrategy {
+        eachPlugin {
+            if (requested.id.namespace == 'com.maximus.mars') {
+                useModule("com.maximus.mars.gradle:mars-gradle-plugin:${this.getProperty('gradlePluginVersion')}")
+            }
+        }
+    }
+    repositories {
+        mavenLocal()
+        maven {
+            url = "${this.getProperty('artifactory.contextUrl')}/${this.getProperty('artifactory.repoKey')}"
+            credentials{
+                username = this.getProperty('artifactory.username')
+                password = this.getProperty('artifactory.password')
+            }
+        }
+    }
+}
+
+rootProject.name = this.getProperty('project.name')

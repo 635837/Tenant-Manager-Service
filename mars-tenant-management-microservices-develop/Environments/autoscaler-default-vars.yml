@@ -1,0 +1,6 @@
+---
+min_instances: 1
+max_instances: 1
+rule_type: http_throughput
+min_threshold: 6
+max_threshold: 10

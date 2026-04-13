@@ -1,0 +1,7 @@
+INSERT INTO MICROSERVICE_ENDPOINT (`ENDPOINT`, `ENDPOINT_TYPE`, `MICROSERVICE_NAME`, `DESCRIPTION`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`)
+SELECT '/app/crm/transaction-status/{txnId}', 'GET', 'consumer', 'This endpoint is to get the status of the PI Calculation', '316678', now(), '316678', now()
+WHERE NOT EXISTS(SELECT * FROM MICROSERVICE_ENDPOINT WHERE ENDPOINT = '/app/crm/transaction-status/{txnId}' AND ENDPOINT_TYPE = 'GET' AND MICROSERVICE_NAME = 'consumer');
+
+INSERT INTO MICROSERVICE_ENDPOINT (`ENDPOINT`, `ENDPOINT_TYPE`, `MICROSERVICE_NAME`, `DESCRIPTION`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`)
+SELECT '/app/crm/task/reevaluatepi', 'PUT', 'consumer', 'PI calculation endpoint', '316678', now(), '316678', now()
+WHERE NOT EXISTS(SELECT * FROM MICROSERVICE_ENDPOINT WHERE ENDPOINT = '/app/crm/task/reevaluatepi' AND ENDPOINT_TYPE = 'PUT' AND MICROSERVICE_NAME = 'consumer');

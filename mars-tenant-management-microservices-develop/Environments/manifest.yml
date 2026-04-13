@@ -1,0 +1,43 @@
+---
+applications:
+  -
+    buildpacks:
+      - ((buildpack))
+    env:
+      JAVA_OPTS: >-
+        -Denv=((env))
+        -Dfoundation=((foundation))
+        -Dcontrast.assess.tags=mars-tenant-management-microservices
+        -Dcontrast.agent.java.standalone_app_name="[US] ConnectionPoint-AUX-TM"
+        -Dcontrast.server.environment=((contrast_env))
+        -Dsecurity.basic.enabled=false
+        -Dspring.application.name=mars-tenant-management-microservices
+        -Dspring.profiles.active=native
+        -Dspring.cloud.config.enabled=true
+        -Dspring.cloud.services.registrationMethod=direct
+        -Dspring.cloud.config.discovery.enabled=false
+        -XX:MaxDirectMemorySize=350M
+        -XX:MaxMetaspaceSize=350M
+        -XX:MetaspaceSize=350M
+        -XX:+UseG1GC
+      JBP_CONFIG_OPEN_JDK_JRE: '{ "jre": { version: 17.+ } }'
+      JBP_CONFIG_SPRING_AUTO_RECONFIGURATION: '{enabled: false}'
+    health-check-type: http
+    health-check-http-endpoint: /actuator/health
+    health-check-invocation-timeout: 10
+    instances: 1
+    log-rate-limit-per-second: -1
+    name: ((application_name))-api-((env))
+    memory: 3G
+    routes:
+      - route: ((application_name))-api-((env)).((route_type)).((foundation)).pcf-maximus.com
+    services:
+      - AppDynamics
+      - Autoscalar
+      - aws-iam-credentials
+      - Contrast Security
+      - logstash-drain
+      - logstash-drain-s3
+      - mars-api-config-server
+      - metrics-endpoint
+    timeout: ((timeout))

@@ -1,0 +1,3 @@
+INSERT INTO MICROSERVICE_ENDPOINT VALUES ('227', '/mars/taskmanagement/tasks/bulkupdate', 'POST', 'task-management','Updates the tasks in Bulk', '139376',now(),'139376',now());
+INSERT INTO MICROSERVICE_ENDPOINT VALUES ('228', '/correspondences/outboundcorrespondencelinkcomponent/{correspondenceId}', 'GET', 'correspondence-order', 'correspondence details', '316678', now(), '316678', now());
+INSERT INTO MICROSERVICE_ENDPOINT VALUES ('229', '/ecms/typehistory/{id}', 'GET', 'ecms-bff-service', 'correspondence type history', '316678', now(), '316678',now());

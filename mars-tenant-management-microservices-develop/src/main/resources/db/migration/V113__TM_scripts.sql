@@ -1,0 +1,7 @@
+INSERT INTO MICROSERVICE_ENDPOINT (`ENDPOINT`, `ENDPOINT_TYPE`, `MICROSERVICE_NAME`, `DESCRIPTION`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`)
+SELECT '/mars/tm/v2/pages/{projectId}', 'GET', 'tenant-manager', 'Get Pages by Project Id', '384053', now(), '384053', now()
+WHERE NOT EXISTS(SELECT * FROM `mars-tenant-manager`.MICROSERVICE_ENDPOINT WHERE ENDPOINT = '/mars/tm/v2/pages/{projectId}' AND ENDPOINT_TYPE = 'GET' AND MICROSERVICE_NAME = 'tenant-manager');
+
+INSERT INTO MICROSERVICE_ENDPOINT (`ENDPOINT`, `ENDPOINT_TYPE`, `MICROSERVICE_NAME`, `DESCRIPTION`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`)
+SELECT '/mars/tm/v2/templateDetails', 'POST', 'tenant-manager', 'Get TemplateDetails', '384053', now(), '384053', now()
+WHERE NOT EXISTS(SELECT * FROM `mars-tenant-manager`.MICROSERVICE_ENDPOINT WHERE ENDPOINT = '/mars/tm/v2/templateDetails' AND ENDPOINT_TYPE = 'POST' AND MICROSERVICE_NAME = 'tenant-manager');

@@ -1,0 +1,92 @@
+INSERT INTO ENUM_MICROSERVICE (`VALUE`, `DESCRIPTION`, `REPORT_LABEL`, `EFFECTIVE_START_DATE`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`)
+SELECT 'assessment', 'Assessment Services API', 'Assessment Services API', now(), 'CP-37533', now(), 'CP-37533', now()
+WHERE NOT EXISTS(SELECT * FROM ENUM_MICROSERVICE WHERE VALUE = 'assessment');
+
+
+INSERT INTO MICROSERVICE_ENDPOINT (`ENDPOINT`, `ENDPOINT_TYPE`, `MICROSERVICE_NAME`, `DESCRIPTION`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`)
+SELECT '/mars/assessment/{sureveyTemplateId}', 'GET', 'assessment', 'Get Survey questions', 'CP-37533', now(), 'CP-37533', now()
+WHERE NOT EXISTS(SELECT * FROM MICROSERVICE_ENDPOINT WHERE ENDPOINT = '/mars/assessment/{sureveyTemplateId}' AND ENDPOINT_TYPE = 'GET' AND MICROSERVICE_NAME = 'assessment');
+
+INSERT INTO MICROSERVICE_ENDPOINT (`ENDPOINT`, `ENDPOINT_TYPE`, `MICROSERVICE_NAME`, `DESCRIPTION`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`)
+SELECT '/mars/assessment/survey-response', 'POST', 'assessment', 'Save Survey Response', 'CP-37533', now(), 'CP-37533', now()
+WHERE NOT EXISTS(SELECT * FROM MICROSERVICE_ENDPOINT WHERE ENDPOINT = '/mars/assessment/survey-response' AND ENDPOINT_TYPE = 'GET' AND MICROSERVICE_NAME = 'assessment');
+
+INSERT INTO MICROSERVICE_ENDPOINT (`ENDPOINT`, `ENDPOINT_TYPE`, `MICROSERVICE_NAME`, `DESCRIPTION`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`)
+SELECT '/mars/assessment/survey-template', 'POST', 'assessment', 'Save Survey Questions', 'CP-37533', now(), 'CP-37533', now()
+WHERE NOT EXISTS(SELECT * FROM MICROSERVICE_ENDPOINT WHERE ENDPOINT = '/mars/assessment/survey-template' AND ENDPOINT_TYPE = 'GET' AND MICROSERVICE_NAME = 'assessment');
+
+
+INSERT INTO MICROSERVICE_ENDPOINT (`ENDPOINT`, `ENDPOINT_TYPE`, `MICROSERVICE_NAME`, `DESCRIPTION`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`)
+SELECT '/app/crm/lookup', 'GET', 'enrollment', 'Get Enum Entries  based on table name', 'CP-37533', now(), 'CP-37533', now()
+WHERE NOT EXISTS(SELECT * FROM MICROSERVICE_ENDPOINT WHERE ENDPOINT = '/app/crm/lookup' AND ENDPOINT_TYPE = 'GET' AND MICROSERVICE_NAME = 'enrollment');
+
+INSERT INTO MICROSERVICE_ENDPOINT (`ENDPOINT`, `ENDPOINT_TYPE`, `MICROSERVICE_NAME`, `DESCRIPTION`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`)
+SELECT '/app/crm/lookups', 'GET', 'enrollment', 'Get Enum Entries  based on list of  table name', 'CP-37533', now(), 'CP-37533', now()
+WHERE NOT EXISTS(SELECT * FROM MICROSERVICE_ENDPOINT WHERE ENDPOINT = '/app/crm/lookups' AND ENDPOINT_TYPE = 'GET' AND MICROSERVICE_NAME = 'enrollment');
+
+INSERT INTO MICROSERVICE_ENDPOINT (`ENDPOINT`, `ENDPOINT_TYPE`, `MICROSERVICE_NAME`, `DESCRIPTION`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`)
+SELECT '/app/crm/lookup', 'GET', 'plan-management', 'Get Enum Entries  based on table name', 'CP-37533', now(), 'CP-37533', now()
+WHERE NOT EXISTS(SELECT * FROM MICROSERVICE_ENDPOINT WHERE ENDPOINT = '/app/crm/lookup' AND ENDPOINT_TYPE = 'GET' AND MICROSERVICE_NAME = 'plan-management');
+
+INSERT INTO MICROSERVICE_ENDPOINT (`ENDPOINT`, `ENDPOINT_TYPE`, `MICROSERVICE_NAME`, `DESCRIPTION`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`)
+SELECT '/app/crm/lookups', 'GET', 'plan-management', 'Get Enum Entries  based on list of  table name', 'CP-37533', now(), 'CP-37533', now()
+WHERE NOT EXISTS(SELECT * FROM MICROSERVICE_ENDPOINT WHERE ENDPOINT = '/app/crm/lookups' AND ENDPOINT_TYPE = 'GET' AND MICROSERVICE_NAME = 'plan-management');
+
+
+INSERT INTO MICROSERVICE_ENDPOINT (`ENDPOINT`, `ENDPOINT_TYPE`, `MICROSERVICE_NAME`, `DESCRIPTION`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`)
+SELECT '/app/crm/lookup', 'GET', 'consumer', 'Get Enum Entries  based on table name', 'CP-37533', now(), 'CP-37533', now()
+WHERE NOT EXISTS(SELECT * FROM MICROSERVICE_ENDPOINT WHERE ENDPOINT = '/app/crm/lookup' AND ENDPOINT_TYPE = 'GET' AND MICROSERVICE_NAME = 'consumer');
+
+INSERT INTO MICROSERVICE_ENDPOINT (`ENDPOINT`, `ENDPOINT_TYPE`, `MICROSERVICE_NAME`, `DESCRIPTION`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`)
+SELECT '/app/crm/lookups', 'GET', 'consumer', 'Get Enum Entries  based on list of  table name', 'CP-37533', now(), 'CP-37533', now()
+WHERE NOT EXISTS(SELECT * FROM MICROSERVICE_ENDPOINT WHERE ENDPOINT = '/app/crm/lookups' AND ENDPOINT_TYPE = 'GET' AND MICROSERVICE_NAME = 'consumer');
+
+
+INSERT INTO MICROSERVICE_ENDPOINT (`ENDPOINT`, `ENDPOINT_TYPE`, `MICROSERVICE_NAME`, `DESCRIPTION`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`)
+SELECT '/app/crm/lookup', 'GET', 'contacts', 'Get Enum Entries  based on table name', 'CP-37533', now(), 'CP-37533', now()
+WHERE NOT EXISTS(SELECT * FROM MICROSERVICE_ENDPOINT WHERE ENDPOINT = '/app/crm/lookup' AND ENDPOINT_TYPE = 'GET' AND MICROSERVICE_NAME = 'contacts');
+
+INSERT INTO MICROSERVICE_ENDPOINT (`ENDPOINT`, `ENDPOINT_TYPE`, `MICROSERVICE_NAME`, `DESCRIPTION`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`)
+SELECT '/app/crm/lookups', 'GET', 'contacts', 'Get Enum Entries  based on list of  table name', 'CP-37533', now(), 'CP-37533', now()
+WHERE NOT EXISTS(SELECT * FROM MICROSERVICE_ENDPOINT WHERE ENDPOINT = '/app/crm/lookups' AND ENDPOINT_TYPE = 'GET' AND MICROSERVICE_NAME = 'contacts');
+
+INSERT INTO MICROSERVICE_ENDPOINT (`ENDPOINT`, `ENDPOINT_TYPE`, `MICROSERVICE_NAME`, `DESCRIPTION`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`)
+SELECT '/app/crm/lookup/address', 'GET', 'contacts', 'Return Address Details', 'CP-37533', now(), 'CP-37533', now()
+WHERE NOT EXISTS(SELECT * FROM MICROSERVICE_ENDPOINT WHERE ENDPOINT = '/app/crm/lookup/address' AND ENDPOINT_TYPE = 'GET' AND MICROSERVICE_NAME = 'contacts');
+
+
+UPDATE MICROSERVICE_ENDPOINT SET ENDPOINT = '/mars/applicationdata/applications/notedetails', ENDPOINT_TYPE = 'POST', UPDATED_BY = 'CP-37584', UPDATED_ON = now()
+WHERE MICROSERVICE_NAME = 'mars-applicationdata' AND ENDPOINT = '/mars/applicationdata/applications/notes' AND ENDPOINT_TYPE = 'GET';
+
+
+INSERT INTO MICROSERVICE_ENDPOINT (`ENDPOINT`, `ENDPOINT_TYPE`, `MICROSERVICE_NAME`, `DESCRIPTION`, `CREATED_BY`, `CREATED_ON`, `UPDATED_BY`, `UPDATED_ON`)
+SELECT '/app/crm/lookup', 'GET', 'task-template', 'API to get enum values using lookup library', '384053', now(), '384053', now()
+WHERE NOT EXISTS(SELECT * FROM MICROSERVICE_ENDPOINT WHERE ENDPOINT = '/app/crm/lookup' AND ENDPOINT_TYPE = 'GET' AND MICROSERVICE_NAME = 'task-template');
+
+
+INSERT INTO PROJECT_ROLE_ENDPOINT (ENDPOINT_ID,
+                                                           PROJECT_ROLE_ID,
+                                                           ACCESS_IND,
+                                                           CREATED_BY,
+                                                           CREATED_ON,
+                                                           UPDATED_BY,
+                                                           UPDATED_ON)
+SELECT
+    ME.ENDPOINT_ID,
+    PR.PROJECT_ROLE_ID,
+    1 ACCESS_IND,
+    '384053' CREATED_BY,
+    NOW() CREATED_ON,
+    '384053' UPDATED_BY,
+    NOW() UPDATED_ON
+FROM
+    PROJECT_ROLE PR,
+    MICROSERVICE_ENDPOINT ME
+WHERE
+    NOT EXISTS( SELECT
+                    1
+                FROM
+                    PROJECT_ROLE_ENDPOINT PRE
+                WHERE
+                        PRE.PROJECT_ROLE_ID = PR.PROJECT_ROLE_ID
+                  AND PRE.ENDPOINT_ID = ME.ENDPOINT_ID);

@@ -1,0 +1,277 @@
+#spring.profiles.active: LOCAL
+
+grant-api-access: Y
+link:
+  service:
+    url: http://mars-link-service/app/crm/link
+taskTemplateUrl: http://mars-task-template-microservices
+logging:
+  level:
+    root: INFO
+    com:
+      auth0:
+        jwk: INFO
+    org:
+      hibernate:
+        SQL: INFO
+      springframework:
+        boot:
+          actuate: INFO
+        web:
+          servlet: INFO
+mars:
+  configured-tenants:
+    - BLCRM
+    - CoverVA
+    - DC-EB
+    - FHK
+    - IL-EB
+    - IN-EB
+    - MAVR
+    - NJ-SBE
+  cloudcache:
+    enabled: true
+    service-name: tenant
+    tenant-aware-cache-regions:
+      -
+        region-name: lookupEnum
+    tenant-unaware-cache-regions:
+      -
+        region-name: allProjects
+      -
+        region-name: businessDays
+      -
+        region-name: businessUnits
+      -
+        region-name: holidays
+      -
+        region-name: pagesByProjectId
+      -
+        region-name: rolesByProject
+      -
+        region-name: teams
+      -
+        region-name: tmUsers
+      -
+        region-name: userDetailsByProjectId
+      -
+        region-name: usersByProject
+      -
+        region-name: usersByProjectAndStatus
+  maxInactiveDaysAllowed:
+    default: ${env-vars.maxInactiveDaysAllowed-default}
+  aws-secrets-auth:
+    type: ${env-vars.aws-secrets-auth-type}
+    pcf-binding-name: aws-iam-credentials
+    awsRegion: ${env-vars.aws-region}
+    profile-name: NONPROD
+  s3:
+    assumed-role: arn:aws:iam::640090792064:role/max-connectionpoint-config-drops-access-role
+    assumed-role-session-name: pcfsession
+    assumed-role-session-duration: 3600
+    region: us-west-2
+    external-id: SMGzbSZUBvrcQzZMMGCFDgUMSMMSAyExRdvrHZCW
+    bucket-name: max-connectionpoint-config-drops
+    s3-file-path: ${env-vars.s3-file-path}
+  crm:
+    event:
+      url: http://mars-event-services/app/crm/event
+    allowed-enums-list:
+      - ENUM_ACTIVITY_REFERENCE_OBJECT
+      - ENUM_APPLICATION_TYPE
+      - ENUM_COUNTRY
+      - ENUM_ENDPOINT_TYPE
+      - ENUM_LINK_REF_TYPE
+      - ENUM_MICROSERVICE
+      - ENUM_PHI_REASON_ACCESS
+      - ENUM_PII_REASON_ACCESS
+      - ENUM_PROGRAM_NAME
+      - ENUM_PROJECT_ROLE
+      - ENUM_PROJECT_STATUS
+      - ENUM_REASON_FOR_OVERRIDE_AUTHORIZATION
+      - ENUM_ROLE_CREATION_DATE
+      - ENUM_ROLE_MODIFICATION_DATE
+      - ENUM_ROLE_STATUS
+      - ENUM_STAFF_STATUS
+      - ENUM_STATE
+      - ENUM_TASK_TYPE_PRIORITY
+      - ENUM_TEMPLATE_TYPE
+      - ENUM_TIME_ZONE
+      - ENUM_TYPE_OF_DAY
+      - ENUM_USER_ACCOUNT_TYPE
+      - ENUM_USER_ACTIVITY_DETAILS
+      - ENUM_USER_INACTIVATE_REASON
+      - ENUM_USER_REACTIVATE_REASON
+      - ENUM_YEAR
+  lookup:
+    enabled: true
+  solace:
+    listener:
+      number: ${env-vars.solace-listener}
+    connection:
+      retries: 10
+      timeout: 10000
+    reconnect:
+      retries: -1
+      retrywait: 30000
+    concurrentConsumers: ${env-vars.concurrent-consumers}
+    secret:
+      client: "cp-${foundation}/${env}/solace/${spring.application.name}"
+  link:
+    type: business_unit
+  tenant:
+    link:
+      queue:
+        name: mars-link-tenant-task-template-queue
+      topic:
+        name: mars/crm/link
+  event:
+    enabled: true
+    solace:
+      clientId: ${spring.application.name}
+      connectionRetries: 1
+      connectionTimeout: 10000
+      reconnectRetries: -1
+      reconnectRetryWait: 30000
+      secretName: "cp-${foundation}/${env}/solace/${spring.application.name}"
+  flyway:
+    migrate: true
+  multitenant:
+    defaultTenant: BLCRM
+    enabled: true
+    isSingleTenantService: true
+maximus:
+  ad:
+    mars:
+      secret: ${env-vars.maximus-mars-secret}
+      ldap:
+        context: com.sun.jndi.ldap.LdapCtxFactory
+      provider:
+        url: "ldaps://UVAAPMMADR01MMS.MAXCORP.MAXIMUS ldaps://UVAAPMMADR02MMS.MAXCORP.MAXIMUS ldaps://UVAAPMMADR03MMS.MAXCORP.MAXIMUS ldaps://UVAAPMMADR04MMS.MAXCORP.MAXIMUS ldaps://UVAAPMMADR05MMS.MAXCORP.MAXIMUS ldaps://UVAAPMMADR06MMS.MAXCORP.MAXIMUS ldaps://UVAAPMMADR07MMS.MAXCORP.MAXIMUS ldaps://UVAAPMMADR08MMS.MAXCORP.MAXIMUS ldaps://UVAAPMMADR09MMS.MAXCORP.MAXIMUS ldaps://UVAAPMMADR10MMS.MAXCORP.MAXIMUS ldaps://UVAAPMMADR11MMS.MAXCORP.MAXIMUS ldaps://UVAAPMMADR12MMS.MAXCORP.MAXIMUS ldaps://UVAAPMMADR13MMS.MAXCORP.MAXIMUS ldaps://UVAAPMMADR14MMS.MAXCORP.MAXIMUS ldaps://UVAAPMMADR15MMS.MAXCORP.MAXIMUS ldaps://UVAAPMMADR16MMS.MAXCORP.MAXIMUS ldaps://UORAPMMADR01MMS.MAXCORP.MAXIMUS ldaps://UORAPMMADR02MMS.MAXCORP.MAXIMUS ldaps://UORAPMMADR03MMS.MAXCORP.MAXIMUS ldaps://UORAPMMADR04MMS.MAXCORP.MAXIMUS ldaps://UORAPMMADR05MMS.MAXCORP.MAXIMUS ldaps://UORAPMMADR06MMS.MAXCORP.MAXIMUS ldaps://UORAPMMADR07MMS.MAXCORP.MAXIMUS ldaps://UORAPMMADR08MMS.MAXCORP.MAXIMUS ldaps://UORAPMMADR10MMS.MAXCORP.MAXIMUS ldaps://UORAPMMADR11MMS.MAXCORP.MAXIMUS"
+      security:
+        authentication:
+          type: simple
+spring:
+  application:
+    name: "mars-tenant-management-microservices"
+  jpa:
+    generate-ddl: false
+    hibernate:
+      ddl-auto: none
+      naming:
+        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    properties:
+      hibernate:
+        dialect:
+          supportsSequences: false
+        format_sql: false
+        id:
+          new_generator_mappings: false
+        jdbc:
+          batch_size: 50
+          order_inserts: true
+          order_updates: true
+    show-sql: false
+  thymeleaf:
+    cache: false
+  servlet:
+    multipart:
+      max-file-size: 3MB
+      max-request-size: 3MB
+user-report:
+  max-active-time: 6
+  schedule: "0 0 23 25 * ?"  #25th of every month
+  report-generation-date: 25   #25th of every month report generation
+  user-report-s3-path: ${env-vars.user-report-s3-path}
+  min-lock: PT30S
+  max-lock: PT30S
+
+---
+spring:
+  config:
+    activate:
+      on-profile: LOCAL
+
+env: intg
+foundation: non-prod
+vcap:
+  application:
+    organization_name: MARS-Development
+    space_name: connectionpoint-intg
+
+taskTemplateUrl: "https://mars-task-template-microservices-intg.cp.mars-nonprod.com"
+user-report:
+  project-id:
+    - 765
+    - 722
+
+env-vars:
+  aws-region: us-west-2
+  aws-secrets-auth-type: aws-profile
+  concurrent-consumers: 1
+  maximus-mars-secret: non-prod/service-account/non-prod-access
+  maxInactiveDaysAllowed-default: 180
+  s3-file-path: INTG/
+  solace-listener: 1
+  user-report-s3-path:  user-report/INTG/
+
+link:
+  service:
+    url: https://mars-link-service-intg.cp.mars-nonprod.com/app/crm/link
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+    access:
+      default: read_only
+  endpoint:
+    env:
+      access: read_only
+    health:
+      access: read_only
+    info:
+      access: read_only
+    loggers:
+      access: unrestricted
+    metrics:
+      access: read_only
+    threaddump:
+      access: read_only
+    prometheus:
+      access: read_only
+
+mars:
+  crm:
+    event:
+      url: https://mars-event-services-intg.cp.mars-nonprod.com/app/crm/event
+  solace:
+    admin:
+      secret: cp-non-prod/intg/solace/mgmt-solace
+  flyway:
+    migrate: false
+  multitenant:
+    tenants:
+      -
+        key: BLCRM
+        datasource:
+          url: jdbc:mysql://mars-baseline-eb-intg.cluster-c5dykybuhti6.us-west-2.rds.amazonaws.com:3306/mars-tenant-manager?enabledTLSProtocols=TLSv1.2
+          secret: non-prod/MARS-Development/crm/mars-baseline-eb-intg/mars-tenant-manager
+          location: /db/migration
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          initialSize: 2
+          maxActive: 3
+          minIdle: 2
+          maxIdle: 2
+          testOnBorrow: true
+          testWhileIdle: true
+          validationQuery: SELECT 1
+
+time-warp:
+  BLCRM:
+    enabled: false
+    offset-days: 0
+  FHK:
+    enabled: true
+    offset-days: 0

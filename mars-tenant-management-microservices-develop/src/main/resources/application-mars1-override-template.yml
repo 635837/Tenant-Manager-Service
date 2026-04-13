@@ -1,0 +1,3 @@
+link.service.url: https://mars-link-api-((env)).((route_type)).((foundation)).pcf-maximus.com/app/crm/link
+mars.crm.event.url: https://mars-event-api-((env)).((route_type)).((foundation)).pcf-maximus.com/app/crm/event
+taskTemplateUrl: https://mars-task-template-api-((env)).((route_type)).((foundation)).pcf-maximus.com

@@ -1,0 +1,5 @@
+def config = GenerateCIConfig()
+config.pipeline.stages.ci.build.gradle.publish_goals = ["artifactoryPublish"]
+config.use_gradle_wrapper = true
+config.java_version = "bellsoft-21"
+CIPipeline(config)

@@ -1,0 +1,1 @@
+INSERT INTO MICROSERVICE_ENDPOINT VALUES ('230', '/ecms/correspondence/inbound/link', 'POST', 'ecms-bff-service','Operation for partial update of a resource by linking associated case and consumer', '139376',now(),'139376',now());

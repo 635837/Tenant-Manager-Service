@@ -1,0 +1,10 @@
+---
+instance_limits:
+  min: ((min_instances))
+  max: ((max_instances))
+rules:
+  - rule_type: ((rule_type))
+    threshold:
+      min: ((min_threshold))
+      max: ((max_threshold))
+scheduled_limit_changes: []

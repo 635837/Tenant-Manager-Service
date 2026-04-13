@@ -1,0 +1,32 @@
+user-report:
+  project-id:
+    - 722
+    - 765
+
+env-vars:
+  aws-region: us-west-2
+  aws-secrets-auth-type: pcf-binding
+  concurrent-consumers: 1
+  maximus-mars-secret: non-prod/service-account/non-prod-access
+  maxInactiveDaysAllowed-default: 180
+  s3-file-path: INTG/
+  solace-listener: 5
+  user-report-s3-path:  user-report/INTG/
+
+mars:
+  multitenant:
+    tenants:
+      -
+        key: BLCRM
+        datasource:
+          driver-class-name: com.mysql.cj.jdbc.Driver
+          initialSize: 1
+          location: /db/migration
+          maxActive: 10
+          maxIdle: 1
+          minIdle: 1
+          secret: non-prod/MARS-Development/crm/mars-baseline-eb-intg/mars-tenant-manager
+          testOnBorrow: false
+          testWhileIdle: true
+          url: jdbc:mysql://mars-baseline-eb-intg.cluster-c5dykybuhti6.us-west-2.rds.amazonaws.com:3306/mars-tenant-manager?enabledTLSProtocols=TLSv1.2
+          validationQuery: SELECT 1

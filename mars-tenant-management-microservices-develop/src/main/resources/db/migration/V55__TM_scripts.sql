@@ -1,0 +1,1 @@
+INSERT INTO MICROSERVICE_ENDPOINT VALUES ('243', '/mars/common/lookup/address?bservice=value', 'POST', 'mars-lookup','lookup APP', '384053',now(),'384053',now());
